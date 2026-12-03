@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список товаров - Магазин «Тропа»</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FFFFFF;
+            padding: 20px;
+        }
+        .product-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            width: 400px;
+        }
+        .highlight {
+            background-color: #FFC5AD;
+        }
+        .product-image {
+            max-width: 150px;
+            max-height: 150px;
+        }
+        .product-line {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Каталог туристического снаряжения</h1>
+
+    {% for product in products %}
+        <div class="product-card {% if product.is_highlighted %}highlight{% endif %}">
+            {% if product.image %}
+                <img src="/static/images/{{ product.image }}" class="product-image" alt="{{ product.product_name }}">
+            {% else %}
+                <img src="/static/images/picture.png" class="product-image" alt="Нет изображения">
+            {% endif %}
+
+            <div class="product-line">
+                <b>{{ product.manufacturer.manufacturer_name }}</b> | {{ product.product_name }}
+            </div>
+            <div class="product-line">
+                {{ product.category_name }}
+            </div>
+            <div class="product-line">
+                Количество: {{ product.stock_text }}
+            </div>
+            <div class="product-line">
+                {{ product.material }}
+            </div>
+            <div class="product-line">
+                <b>Цена: {{ product.final_price }} руб.</b>
+            </div>
+        </div>
+    {% empty %}
+        <p>Товары не найдены.</p>
+    {% endfor %}
+</body>
+</html>
